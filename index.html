@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour Flipper</title>
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #0e0f13;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  .stage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .circle {
+    width: 160px;
+    height: 160px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    transition: background-color 0.35s ease, transform 0.15s ease;
+  }
+
+  .circle:active {
+    transform: scale(0.92);
+  }
+
+  .circle:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .circle { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <button id="circle1" class="circle" aria-label="First circle. Tap to change colour." style="background-color:#2f6bff">#2F6BFF</button>
+    <button id="circle2" class="circle" aria-label="Second circle. Tap to change colour." style="background-color:#22c55e">#22C55E</button>
+  </main>
+
+  <script>
+    function randomColor() {
+      var hex = "#";
+      var chars = "0123456789ABCDEF";
+      for (var i = 0; i < 6; i++) {
+        hex += chars[Math.floor(Math.random() * 16)];
+      }
+      return hex;
+    }
+
+    function flip(circle) {
+      var color = randomColor();
+      circle.style.backgroundColor = color;
+      circle.textContent = color;
+    }
+
+    var circle1 = document.getElementById("circle1");
+    var circle2 = document.getElementById("circle2");
+
+    circle1.addEventListener("click", function () { flip(circle1); });
+    circle2.addEventListener("click", function () { flip(circle2); });
+  </script>
+</body>
+</html>
